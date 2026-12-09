@@ -2,7 +2,7 @@
 
 ## Request Flow
 
-- **Server-side load functions** (`+page.server.ts`) call PocketBase directly at `http://localhost:8090` via `createServerPb()`
+- **Server-side load functions** (`+page.server.ts`) call PocketBase directly at `PB_URL` (`127.0.0.1:8090` in dev) via `createServerPb()`
 - **Client-side calls** go through `/api/pb/[...path]` proxy to avoid CORS — use `getClientPb()`
 - Both are exported from `src/lib/pb.ts` — never instantiate PocketBase directly
 

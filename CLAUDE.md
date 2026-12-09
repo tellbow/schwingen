@@ -20,7 +20,7 @@ Tellbow is a **public Swiss Schwingen (wrestling) statistics dashboard**.
 
 - **Frontend:** SvelteKit 3.x (`@sveltejs/adapter-bun`, needs Bun 1.4+), Svelte 5, TypeScript
 - **UI Libraries:** TailwindCSS v4, lucide-svelte, shadcn-svelte (installed; Button, Input, Badge available)
-- **Charts:** chart.js, chartjs-chart-geo, chartjs-plugin-datalabels, svelte-chartjs
+- **Charts:** chart.js, chartjs-chart-geo
 - **PWA:** `vite-plugin-pwa` (service worker, offline caching)
 - **Backend:** PocketBase binary only (no custom Go code)
 - **Database:** SQLite (from PocketBase)
@@ -66,7 +66,7 @@ Denormalized view collections:
 
 ### Request Flow
 
-- Server-side load functions call PocketBase directly at `localhost:8090`
+- Server-side load functions call PocketBase directly at `PB_URL` (`127.0.0.1:8090` in dev)
 - Client-side calls go through `/api/pb/[...path]` proxy (avoids CORS)
 - «Fehler melden» (bug button in the header on the website, edge tab in the app) posts to `/api/bug-report`, which opens an issue in the private `tellbow/schwingen-feedback`; an optional screenshot (`html-to-image` on the web, `RepaintBoundary` in the app, at most 4 MB) is committed to that repo under `screenshots/` and shown in the issue. The site version comes from the release tag at build time (`APP_VERSION` → `__APP_VERSION__`)
 - `src/lib/pb.ts` — single PocketBase JS SDK client
@@ -98,7 +98,7 @@ The app runs on **Kubernetes**. Keep this in mind when writing code:
 - **Health endpoints** — ensure `/health` or `/api/health` exists for liveness/readiness probes
 - **Environment config** — all config via environment variables (never hardcoded)
 - **PocketBase data** — `pb_data/` must be on a **PersistentVolumeClaim**, not ephemeral container storage
-- **Stateless frontend** — SvelteKit renders client-side only; the frontend container is fully stateless
+- **Stateless frontend** — SvelteKit renders on the server (`+page.server.ts` loads) but keeps no data between requests; any pod can serve any request
 - **Manifests live in `tellbow/gitops`**, not in this repo — see `.claude/rules/release-deployment.md`
 
 ### Releases and data
@@ -164,7 +164,7 @@ Follow these rules strictly to keep the codebase clean and consistent.
 #### General Rules
 
 - **No comments** in code — code should be self-explanatory
-- **No dead code** — delete unused files, functions, imports, and variables immediately
+- **No dead code** — delete unused files, functions, imports and variables in the files you touch, not only the ones your change orphans. In this repo this overrides the global "mention it, don't delete it" rule.
 - **No copy-paste** — extract shared logic into helpers/utils instead of duplicating
 - **Keep it simple** — always pick the simplest solution that works
 - **Read before writing** — understand existing patterns and context before implementing
@@ -189,7 +189,7 @@ Follow these rules strictly to keep the codebase clean and consistent.
 - Module-level `$state` for stores — not Svelte context
 - Export a `getXState()` function to expose reactive state
 - Export action functions (`loadX`, `fetchX`) separately
-- Each store owns one PocketBase collection
+- Each store owns one concern (dark mode, locale)
 
 **Svelte 5 patterns:**
 
@@ -214,15 +214,15 @@ Follow these rules strictly to keep the codebase clean and consistent.
 
 - shadcn-svelte: import from `#lib/components/ui/`
 - Icons: import from `lucide-svelte`
-- Charts: `import { Chart } from "svelte-chartjs"` and chart.js registrations as needed
-- PocketBase client: `import pb from "#lib/pb"`
+- Charts: `chart.js` directly, registered where used (lazy, see `performance.md`)
+- PocketBase client: `createServerPb()` (server) or `getClientPb()` (browser) from `#lib/pb.js`
 
 **Internationalisation (DE/FR — implemented):**
 
 - Custom i18n system — no external library
 - Translation files: `src/lib/i18n/translations.ts` (structured `de`/`fr` objects), `src/lib/i18n/index.svelte.ts` (`t`, `LOCALES`, `localizePath`, `delocalizePath`)
 - Locale comes from the URL: German has no prefix, French lives under `/fr/...`. `src/hooks.ts` reroutes `/fr/...` to the same route, `src/hooks.server.ts` sets `locals.locale` and the page's `lang`, `+layout.server.ts` passes `locale` as page data
-- Usage: `const locale = $derived($page.data.locale as Locale)` (or `data.locale`), then `t(locale, "section.key")`
+- Usage: `const locale = $derived(page.data.locale as Locale)` (`page` from `$app/state`, or `data.locale`), then `t(locale, "section.key")`
 - Links: `localizePath(href, locale)`; switching language is a link to the other locale's URL — nothing is stored in `localStorage`
 - Date/number formatting via `Intl.DateTimeFormat` / `Intl.NumberFormat`
 - Format helpers live in `src/lib/utils/format.ts`
@@ -295,6 +295,6 @@ bun run build   # Verify production build succeeds
 ### Key Principles
 
 1. **Public read-only dashboard:** no auth, no user state, no writes from the frontend
-2. **Stateless frontend:** SvelteKit renders client-side only
+2. **Stateless frontend:** server-rendered, no data kept between requests
 3. **Kubernetes-ready:** stateless containers, env-var config, health endpoints
 4. **Multi-language:** DE/FR implemented — use `t(locale, "key")` from `#lib/i18n/index.svelte.js` for all UI strings

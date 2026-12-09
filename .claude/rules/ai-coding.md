@@ -21,7 +21,7 @@ Every piece of logic has exactly one canonical home:
 
 No comments — code must be discoverable by name:
 
-- **Function names describe behavior**: `buildFilterString`, `validateRouteParam`, `escapeFilterValue`
+- **Function names describe behavior**: `buildSafeFilter`, `validateRouteParam`, `escapeFilterValue`
 - **File names describe contents**: `filter.ts` contains filter helpers, `dark-mode.svelte.ts` contains dark mode state
 - **One concept per file**: don't mix unrelated concerns
 - **Exports at the top**: put the main exported function/type at the top of the file

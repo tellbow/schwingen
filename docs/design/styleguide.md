@@ -95,12 +95,12 @@ Base grid: 4px. Use Tailwind spacing utilities.
 
 ## Border Radius
 
-| Token                    | Class                                   | Use                |
-| ------------------------ | --------------------------------------- | ------------------ |
-| `--radius-sm` (0.25rem)  | `rounded-[--radius-sm]` or `rounded`    | Small elements     |
-| `--radius-md` (0.375rem) | `rounded-[--radius-md]` or `rounded-md` | Inputs, badges     |
-| `--radius-lg` (0.5rem)   | `rounded-[--radius-lg]` or `rounded-lg` | Buttons, nav items |
-| `--radius-xl` (0.75rem)  | `rounded-[--radius-xl]` or `rounded-xl` | Cards              |
+| Token                    | Class        | Use                |
+| ------------------------ | ------------ | ------------------ |
+| `--radius-sm` (0.25rem)  | `rounded-sm` | Small elements     |
+| `--radius-md` (0.375rem) | `rounded-md` | Inputs, badges     |
+| `--radius-lg` (0.5rem)   | `rounded-lg` | Buttons, nav items |
+| `--radius-xl` (0.75rem)  | `rounded-xl` | Cards              |
 
 ---
 

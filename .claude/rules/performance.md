@@ -8,7 +8,7 @@
 
 ## Chart.js
 
-Chart.js and related packages (`chartjs-chart-geo`, `chartjs-plugin-datalabels`) are heavy. Load them only where needed:
+Chart.js and `chartjs-chart-geo` are heavy. Load them only where needed:
 
 ```typescript
 // In +page.svelte for wrestler detail — lazy import
@@ -23,7 +23,7 @@ Do not import chart.js at the top level of shared utilities or layout files.
 
 ## PocketBase Query Optimization
 
-- **Filter server-side**: always use `buildFilterString()` and pass filters in the query options — never fetch all records and filter client-side
+- **Filter server-side**: build filters with `buildSafeFilter()` / `escapeFilterValue()` and pass them in the query options — never fetch all records and filter client-side
 - **Expand relations**: use the `expand` option to fetch related records in one request — never make N+1 separate requests
 - **Paginate**: default page size is 15 items; never fetch unbounded lists
 - **Select fields**: use the `fields` option to fetch only the columns you need for list views
@@ -31,7 +31,7 @@ Do not import chart.js at the top level of shared utilities or layout files.
 ```typescript
 // Good: server-side filter + expand + pagination
 pb.collection("rankings").getList(1, 15, {
-  filter: buildFilterString({ wrestler: id }),
+  filter: `wrestler = "${escapeFilterValue(id)}"`,
   expand: "wrestler,place",
   fields: "id,rank,points,expand.wrestler.name,expand.place.name"
 });
