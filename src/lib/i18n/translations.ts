@@ -61,13 +61,12 @@ const de: Translations = {
 		loadingMessage: 'Schwinger werden geladen...',
 		noResultsFound: 'Keine Schwinger gefunden.',
 		metaTitle: 'Schwinger - Tellbow',
-		metaDescription: 'Durchsuchen Sie alle aktiven Schweizer Schwinger.',
+		metaDescription: 'Alle aktiven Schweizer Schwinger durchsuchen.',
 		statusAll: 'Alle',
 		statusEidgenoss: 'Eidgenoss',
 		statusTeilverband: 'Teilverbands- und Bergkranzer',
 		statusKantonal: 'Kantonal- und Gauverbandskranzer',
 		statusOhne: 'Ohne Kranz',
-		profile: 'Schwinger Profil',
 		eloRating: 'ELO-Rating',
 		wreaths: 'Kränze',
 		active: 'aktiv',
@@ -192,7 +191,7 @@ const de: Translations = {
 		losses: 'Niederlagen',
 		draws: 'Gestellte',
 		total: 'Total',
-		metaDescription: 'Vergleichen Sie zwei Schweizer Schwinger direkt miteinander.',
+		metaDescription: 'Zwei Schweizer Schwinger direkt miteinander vergleichen.',
 		wrestler1: 'Schwinger 1',
 		wrestler2: 'Schwinger 2',
 		searchPlaceholder: 'Name oder Vorname eingeben…',
@@ -240,23 +239,21 @@ const de: Translations = {
 		statisticsDesc:
 			'Statistiken über Schwinger: ELO-Ratings, Durchschnittsrang, Siege, Kränze und mehr.',
 		head2headDesc:
-			'Vergleichen Sie zwei Schwinger direkt miteinander. Statistiken und gemeinsame Kämpfe.',
+			'Zwei Schwinger direkt miteinander vergleichen. Statistiken und gemeinsame Kämpfe.',
 		rankingsDesc: 'Alle Ranglisten und Ergebnisse von Schweizer Schwingfesten (2015–2026).',
 		associationsDesc: 'Übersicht über Teilverbände, Kantone und Vereine im Schweizer Schwingen.',
 		show: 'Anzeigen',
-		heroEyebrow: 'Schweizer Schwingstatistik',
-		heroHeadline: 'Jeder Kampf. Jeder Kranz. Jede Zahl.',
+		heroHeadline: 'Schweizer Schwingstatistik',
 		heroSubhead:
 			'Tellbow sammelt Resultate, Ranglisten und Profile aus dem Schweizer Schwingsport – von den Bergkantonen bis zum Eidgenössischen.',
 		searchPlaceholder: 'Schwinger, Verein oder Schwingfest suchen…',
 		searchButton: 'Suchen',
-		discoverEyebrow: 'Entdecken',
 		discoverHeading: 'Fünf Wege in die Daten.',
 		statsChartCaption: 'Top 5 – ELO-Rating',
 		statsLeader: 'Spitzenreiter',
 		metaTitle: 'Tellbow - Alles rund ums Schwingen',
 		metaDescription:
-			'Entdecken Sie umfassende Statistiken, Ranglisten und Profile von Schweizer Schwingern. Verbände, Schwingfeste und detaillierte Analysen.'
+			'Statistiken, Ranglisten und Profile Schweizer Schwinger, ihrer Schwingfeste und Verbände.'
 	}
 };
 
@@ -317,13 +314,12 @@ const fr: Translations = {
 		loadingMessage: 'Chargement des lutteurs...',
 		noResultsFound: 'Aucun lutteur trouvé.',
 		metaTitle: 'Lutteurs - Tellbow',
-		metaDescription: 'Parcourez tous les lutteurs suisses actifs.',
+		metaDescription: 'Parcourir tous les lutteurs suisses actifs.',
 		statusAll: 'Tous',
 		statusEidgenoss: 'Couronné fédéral',
 		statusTeilverband: 'Couronné de sous-fédération ou de montagne',
 		statusKantonal: 'Couronné cantonal ou régional',
 		statusOhne: 'Sans couronne',
-		profile: 'Profil du lutteur',
 		eloRating: 'Classement ELO',
 		wreaths: 'Couronnes',
 		active: 'actif',
@@ -448,7 +444,7 @@ const fr: Translations = {
 		losses: 'Défaites',
 		draws: 'Nuls',
 		total: 'Total',
-		metaDescription: 'Comparez deux lutteurs suisses directement.',
+		metaDescription: 'Comparer deux lutteurs suisses directement.',
 		wrestler1: 'Lutteur 1',
 		wrestler2: 'Lutteur 2',
 		searchPlaceholder: 'Entrer un nom ou prénom…',
@@ -495,23 +491,21 @@ const fr: Translations = {
 		placesDesc: 'Contient toutes les fêtes de lutte des actifs de 2015 à 2026.',
 		statisticsDesc:
 			'Statistiques sur les lutteurs: classements ELO, rang moyen, victoires, couronnes et plus.',
-		head2headDesc: 'Comparez deux lutteurs directement. Statistiques et combats communs.',
+		head2headDesc: 'Comparer deux lutteurs directement. Statistiques et combats communs.',
 		rankingsDesc: 'Tous les classements et résultats des fêtes de lutte suisses (2015–2026).',
 		associationsDesc: 'Aperçu des sous-fédérations, cantons et clubs dans la lutte suisse.',
 		show: 'Afficher',
-		heroEyebrow: 'Statistiques suisses de lutte',
-		heroHeadline: 'Chaque combat. Chaque couronne. Chaque chiffre.',
+		heroHeadline: 'Statistiques de la lutte suisse',
 		heroSubhead:
 			"Tellbow rassemble résultats, classements et profils de la lutte suisse – des cantons alpins jusqu'à la Fête fédérale.",
 		searchPlaceholder: 'Rechercher un lutteur, un club ou une fête…',
 		searchButton: 'Rechercher',
-		discoverEyebrow: 'Découvrir',
 		discoverHeading: 'Cinq chemins vers les données.',
 		statsChartCaption: 'Top 5 – Classement ELO',
 		statsLeader: 'Meneur',
 		metaTitle: 'Tellbow - Tout sur la lutte suisse',
 		metaDescription:
-			'Découvrez des statistiques complètes, des classements et des profils de lutteurs suisses. Associations, fêtes de lutte et analyses détaillées.'
+			'Statistiques, classements et profils des lutteurs suisses, de leurs fêtes de lutte et de leurs associations.'
 	}
 };
 

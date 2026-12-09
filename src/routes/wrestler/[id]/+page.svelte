@@ -110,10 +110,6 @@
 <!-- Hero -->
 
 <div class="mb-4 rounded-2xl bg-surface-low px-6 py-8 md:px-10 md:py-10">
-	<p class="mb-2 text-xs font-semibold tracking-widest text-outline uppercase">
-		{t(locale, 'wrestler.profile')}
-	</p>
-
 	<h1 class="text-4xl leading-none font-extrabold tracking-tight text-foreground md:text-5xl">
 		{wrestler.vorname}
 		{wrestler.name}

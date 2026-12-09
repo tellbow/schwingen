@@ -48,8 +48,8 @@
 			titleKey: 'nav.head2head',
 			descKey: 'home.head2headDesc',
 			href: '/head2head',
-			iconBg: 'bg-primary-container/10',
-			iconColor: 'text-primary-container',
+			iconBg: 'bg-primary-container/10 dark:bg-primary-fixed-dim/10',
+			iconColor: 'text-primary-container dark:text-primary-fixed-dim',
 			order: 'order-4 md:order-none',
 			grid: 'md:col-start-1 md:row-start-2'
 		},
@@ -67,10 +67,6 @@
 </script>
 
 <section class="mx-auto max-w-screen-xl px-4 pt-6 pb-12 md:pt-8 md:pb-16">
-	<p class="mb-2 text-xs font-bold tracking-[0.12em] text-outline uppercase">
-		{t(locale, 'home.discoverEyebrow')}
-	</p>
-
 	<h2 class="mb-7 font-serif text-2xl font-semibold text-foreground md:text-3xl">
 		{t(locale, 'home.discoverHeading')}
 	</h2>
@@ -81,9 +77,9 @@
 			class="group card order-1 flex flex-col md:order-none md:col-span-2 md:col-start-2 md:row-span-2 md:row-start-1"
 		>
 			<div
-				class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-tertiary-container/10"
+				class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-tertiary-container/10 dark:bg-tertiary/10"
 			>
-				<ChartColumn size={24} class="text-tertiary-container" />
+				<ChartColumn size={24} class="text-tertiary-container dark:text-tertiary" />
 			</div>
 
 			<div class="mb-2 font-serif text-xl font-semibold text-foreground">
@@ -102,7 +98,7 @@
 				<div class="mb-3 flex h-20 items-end gap-2">
 					{#each eloTop5 as wrestler (wrestler.id)}
 						<div
-							class="w-6 rounded-t bg-tertiary-container/50"
+							class="w-6 rounded-t bg-tertiary-container/50 dark:bg-tertiary/50"
 							style="height: {barHeight(wrestler.rating)}%"
 						></div>
 					{/each}

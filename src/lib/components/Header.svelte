@@ -27,7 +27,7 @@
 	}
 </script>
 
-<header class="bg-surface-lowest shadow-sm">
+<header class="border-b border-border bg-surface-lowest">
 	<div class="mx-auto max-w-screen-xl px-4">
 		<div class="flex h-14 items-center">
 			<a href={localizePath('/', locale)} class="mr-6 flex flex-shrink-0 items-center gap-2">

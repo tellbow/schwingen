@@ -200,21 +200,9 @@
 	@apply inline-block h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent;
 }
 
-/* Primary button — gradient */
+/* Primary button */
 .btn-primary {
-	color: white;
-	background: linear-gradient(135deg, #362500, #4f3a0f);
-	@apply rounded-lg px-4 py-1.5 text-sm font-medium transition-opacity disabled:cursor-not-allowed disabled:opacity-50;
-}
-.btn-primary:hover:not(:disabled) {
-	background: linear-gradient(135deg, #4f3a0f, #6b5020);
-}
-.dark .btn-primary {
-	color: #1a1000;
-	background: linear-gradient(135deg, #d4a96a, #e2c28b);
-}
-.dark .btn-primary:hover:not(:disabled) {
-	background: linear-gradient(135deg, #e2c28b, #f0d4a0);
+	@apply rounded-lg bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:enabled:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 /* Select / dropdown */
