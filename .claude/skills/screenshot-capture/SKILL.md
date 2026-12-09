@@ -21,8 +21,8 @@ any script to the output directory named above, never into the repository.
 
 ## 1. Dev server
 
-The user runs `bun run dev` (PocketBase on 8090, SvelteKit on 5173). Never
-start or restart it. Check that it answers:
+`bun run dev` serves PocketBase on 8090 and SvelteKit on 5173. Check that it
+answers:
 `bun -e "process.exit((await fetch('http://localhost:5173/health')).ok ? 0 : 1)"`.
 If it does not, stop and report that the dev server is not running.
 

@@ -117,7 +117,6 @@ The app runs on **Kubernetes**. Keep this in mind when writing code:
 
 ### Development Environment
 
-- **Dev processes are always running in the background** — the user runs `bun run dev` themselves. Assume PocketBase and SvelteKit are already running. Do NOT start or restart them.
 - PocketBase runs on port 8090, SvelteKit dev server on port 5173
 
 ### Development Commands

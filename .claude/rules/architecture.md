@@ -49,7 +49,6 @@ pb.collection("rankings").getList(1, 15, { expand: "wrestler,place" });
 
 ## Do Not
 
-- Never start or restart dev processes — assume they are already running
 - Never hardcode `localhost:8090` outside of `src/lib/pb.ts`
 - Never read environment variables outside of `src/lib/pb.ts`, `src/hooks.server.ts`, `src/instrumentation.server.ts` or `src/env.ts` (`GITHUB_FEEDBACK_TOKEN`, `GITHUB_FEEDBACK_REPO`, read through `$app/env/private`)
 - Never use Svelte context (`getContext`/`setContext`) for app-level state — use module `$state`
