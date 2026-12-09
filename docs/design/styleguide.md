@@ -202,6 +202,7 @@ Always use `lucide-svelte`. Sizes by context:
 
 - Hover transitions: `transition-colors` (150ms default)
 - No page transitions or decorative animations
+- One exception: the home hero (`home/Hero.svelte`) shows three photo layers from `md` up and moves them with scroll and mouse; still with `prefers-reduced-motion`
 - Mobile nav: `slide` transition with `duration: 150`
 
 ---
