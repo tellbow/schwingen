@@ -1,6 +1,6 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # The download runs natively; only the binary goes into the target image.
-FROM --platform=$BUILDPLATFORM alpine:3.21 AS download
+FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS download
 
 ARG PB_VERSION=0.41.1
 ARG TARGETARCH
@@ -20,7 +20,7 @@ RUN set -eux; \
     rm /tmp/pocketbase.zip && \
     chmod +x /pb/pocketbase
 
-FROM alpine:3.21
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 RUN apk add --no-cache ca-certificates wget
 
