@@ -14,7 +14,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"@sveltejs/adapter-bun": "1.0.0",
+		"@sveltejs/adapter-bun": "1.0.3",
 		"@sveltejs/kit": "^3.1.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.3",
@@ -39,8 +39,8 @@
 	},
 	"dependencies": {
 		"@opentelemetry/api": "^1.9.1",
-		"@opentelemetry/exporter-prometheus": "^0.223.0",
-		"@opentelemetry/exporter-trace-otlp-proto": "^0.223.0",
+		"@opentelemetry/exporter-prometheus": "^0.303.0",
+		"@opentelemetry/exporter-trace-otlp-proto": "^0.303.0",
 		"@opentelemetry/resources": "^2.12.0",
 		"@opentelemetry/sdk-metrics": "^2.12.0",
 		"@opentelemetry/sdk-trace-node": "^2.12.0",
@@ -50,7 +50,7 @@
 		"clsx": "^2.1.1",
 		"html-to-image": "1.11.13",
 		"lucide-svelte": "^1.0.1",
-		"pocketbase": "^0.27.3",
+		"pocketbase": "^0.29.0",
 		"tailwind-merge": "^3.7.0",
 		"tailwind-variants": "^3.3.1"
 	},
