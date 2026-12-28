@@ -2,7 +2,7 @@
 # The download runs natively; only the binary goes into the target image.
 FROM --platform=$BUILDPLATFORM alpine:3.21 AS download
 
-ARG PB_VERSION=0.41.1
+ARG PB_VERSION=0.43.3
 ARG TARGETARCH
 
 RUN apk add --no-cache unzip wget
